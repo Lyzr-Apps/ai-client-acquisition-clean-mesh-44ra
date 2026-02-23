@@ -1,0 +1,56 @@
+{
+  "agent_name": "Lead Qualification Agent",
+  "agent_id": "699bb4fccdfd71b8f1835e45",
+  "description": "Analyzes uploaded lead data against ICP criteria (authority, revenue stage, pain signals, budget indicators, offer alignment), calculates a qualification score (0-10), and classifies leads as Qualified (>=7), Review (5-6), or Discard (<5). Returns enriched lead profiles with scoring breakdown.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "leads": [
+      {
+        "name": "string",
+        "company": "string",
+        "title": "string",
+        "authority_score": "number",
+        "revenue_stage_score": "number",
+        "pain_signals_score": "number",
+        "budget_score": "number",
+        "offer_alignment_score": "number",
+        "total_score": "number",
+        "classification": "string",
+        "reasoning": "string"
+      }
+    ],
+    "summary": {
+      "total_leads": "number",
+      "qualified_count": "number",
+      "review_count": "number",
+      "discard_count": "number",
+      "average_score": "number"
+    }
+  },
+  "example_response": {
+    "leads": [
+      {
+        "name": "sample string",
+        "company": "sample string",
+        "title": "sample string",
+        "authority_score": 0,
+        "revenue_stage_score": 0,
+        "pain_signals_score": 0,
+        "budget_score": 0,
+        "offer_alignment_score": 0,
+        "total_score": 0,
+        "classification": "sample string",
+        "reasoning": "sample string"
+      }
+    ],
+    "summary": {
+      "total_leads": 0,
+      "qualified_count": 0,
+      "review_count": 0,
+      "discard_count": 0,
+      "average_score": 0
+    }
+  }
+}

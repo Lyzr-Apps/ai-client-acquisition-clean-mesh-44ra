@@ -1,0 +1,89 @@
+{
+  "name": "Pipeline Predictability System",
+  "description": "AI Client Acquisition Engine for B2B coaches/consultants - qualifies leads, personalizes outreach, optimizes campaigns, and routes replies",
+  "pattern": "multiple_independent_agents",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Lead Data Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "lead_qualification_agent",
+      "type": "Agent",
+      "label": "Lead Qualification Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699bb4fccdfd71b8f1835e45",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 0.9
+    },
+    {
+      "id": "personalization_agent",
+      "type": "Agent",
+      "label": "AI Personalization Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699bb4fc071399e40ad35222",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.7,
+      "top_p": 0.95
+    },
+    {
+      "id": "outreach_sequencer_agent",
+      "type": "Agent",
+      "label": "Outreach Sequencer Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699bb4fcf7b483321150487d",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.4,
+      "top_p": 0.9
+    },
+    {
+      "id": "reply_router_agent",
+      "type": "Agent",
+      "label": "Reply Router Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699bb4fca672b9b9376d7f1f",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.4,
+      "top_p": 0.9
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Performance Dashboard",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "lead_qualification_agent"
+    },
+    {
+      "source": "lead_qualification_agent",
+      "target": "personalization_agent"
+    },
+    {
+      "source": "personalization_agent",
+      "target": "outreach_sequencer_agent"
+    },
+    {
+      "source": "outreach_sequencer_agent",
+      "target": "output_node"
+    },
+    {
+      "source": "input_node",
+      "target": "reply_router_agent"
+    },
+    {
+      "source": "reply_router_agent",
+      "target": "output_node"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "workflow_name": "Pipeline Predictability System",
+  "status": "created",
+  "created_at": "2026-02-23",
+  "agents": {
+    "lead_qualification_agent": {
+      "agent_id": "699bb4fccdfd71b8f1835e45",
+      "name": "Lead Qualification Agent",
+      "node_id": "lead_qualification_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "capabilities": ["text"],
+      "tools": [],
+      "response_schema_file": "response_schemas/lead_qualification_agent_response.json"
+    },
+    "personalization_agent": {
+      "agent_id": "699bb4fc071399e40ad35222",
+      "name": "AI Personalization Agent",
+      "node_id": "personalization_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "capabilities": ["text"],
+      "tools": [],
+      "response_schema_file": "response_schemas/ai_personalization_agent_response.json"
+    },
+    "outreach_sequencer_agent": {
+      "agent_id": "699bb4fcf7b483321150487d",
+      "name": "Outreach Sequencer Agent",
+      "node_id": "outreach_sequencer_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.4,
+      "top_p": 0.9,
+      "capabilities": ["text"],
+      "tools": [],
+      "response_schema_file": "response_schemas/outreach_sequencer_agent_response.json"
+    },
+    "reply_router_agent": {
+      "agent_id": "699bb4fca672b9b9376d7f1f",
+      "name": "Reply Router Agent",
+      "node_id": "reply_router_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.4,
+      "top_p": 0.9,
+      "capabilities": ["text"],
+      "tools": [],
+      "response_schema_file": "response_schemas/reply_router_agent_response.json"
+    }
+  },
+  "agent_ids": [
+    "699bb4fccdfd71b8f1835e45",
+    "699bb4fc071399e40ad35222",
+    "699bb4fcf7b483321150487d",
+    "699bb4fca672b9b9376d7f1f"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "agent_name": "Reply Router Agent",
+  "agent_id": "699bb4fca672b9b9376d7f1f",
+  "description": "Classifies incoming reply sentiment (positive, negative, neutral, out-of-office), stops the active sequence for that lead, and generates an appropriate booking response with Calendly link for positive replies or a graceful exit for negative ones.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "reply_analysis": {
+      "original_reply": "string",
+      "sentiment": "string",
+      "confidence": "string",
+      "key_signals": [
+        "string"
+      ],
+      "intent_summary": "string"
+    },
+    "sequence_action": {
+      "action": "string",
+      "reason": "string"
+    },
+    "generated_response": {
+      "subject_line": "string",
+      "body": "string",
+      "includes_booking_link": "boolean",
+      "follow_up_date": "string",
+      "priority": "string"
+    }
+  },
+  "example_response": {
+    "reply_analysis": {
+      "original_reply": "sample string",
+      "sentiment": "sample string",
+      "confidence": "sample string",
+      "key_signals": [
+        "sample string"
+      ],
+      "intent_summary": "sample string"
+    },
+    "sequence_action": {
+      "action": "sample string",
+      "reason": "sample string"
+    },
+    "generated_response": {
+      "subject_line": "sample string",
+      "body": "sample string",
+      "includes_booking_link": false,
+      "follow_up_date": "sample string",
+      "priority": "sample string"
+    }
+  }
+}

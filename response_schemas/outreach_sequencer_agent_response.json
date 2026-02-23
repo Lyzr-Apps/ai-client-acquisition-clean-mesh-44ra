@@ -1,0 +1,84 @@
+{
+  "agent_name": "Outreach Sequencer Agent",
+  "agent_id": "699bb4fcf7b483321150487d",
+  "description": "Manages multi-step email campaign timing and execution strategy. Analyzes campaign sequences and provides optimal send timing, A/B testing suggestions, delivery optimization, and engagement prediction for each step of the outreach sequence.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "campaign_strategy": {
+      "daily_send_limit": "number",
+      "warmup_period_days": "number",
+      "sending_window": "string",
+      "timezone_strategy": "string"
+    },
+    "sequence_optimization": [
+      {
+        "step": "number",
+        "optimal_send_day": "string",
+        "optimal_send_time": "string",
+        "subject_line_variants": [
+          "string"
+        ],
+        "predicted_open_rate": "string",
+        "predicted_reply_rate": "string"
+      }
+    ],
+    "reply_rules": {
+      "positive_indicators": [
+        "string"
+      ],
+      "negative_indicators": [
+        "string"
+      ],
+      "stop_triggers": [
+        "string"
+      ]
+    },
+    "projected_results": {
+      "total_leads": "number",
+      "expected_opens": "number",
+      "expected_replies": "number",
+      "expected_meetings": "number",
+      "campaign_duration_days": "number"
+    }
+  },
+  "example_response": {
+    "campaign_strategy": {
+      "daily_send_limit": 0,
+      "warmup_period_days": 0,
+      "sending_window": "sample string",
+      "timezone_strategy": "sample string"
+    },
+    "sequence_optimization": [
+      {
+        "step": 0,
+        "optimal_send_day": "sample string",
+        "optimal_send_time": "sample string",
+        "subject_line_variants": [
+          "sample string"
+        ],
+        "predicted_open_rate": "sample string",
+        "predicted_reply_rate": "sample string"
+      }
+    ],
+    "reply_rules": {
+      "positive_indicators": [
+        "sample string"
+      ],
+      "negative_indicators": [
+        "sample string"
+      ],
+      "stop_triggers": [
+        "sample string"
+      ]
+    },
+    "projected_results": {
+      "total_leads": 0,
+      "expected_opens": 0,
+      "expected_replies": 0,
+      "expected_meetings": 0,
+      "campaign_duration_days": 0
+    }
+  }
+}

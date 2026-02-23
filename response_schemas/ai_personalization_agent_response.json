@@ -1,0 +1,48 @@
+{
+  "agent_name": "AI Personalization Agent",
+  "agent_id": "699bb4fc071399e40ad35222",
+  "description": "Takes qualified leads and researches their context (company, role, activity, growth signals) to generate a personalized opening hook and 4-step email sequence tailored to each lead's specific situation and pain points.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "personalized_sequences": [
+      {
+        "lead_name": "string",
+        "lead_company": "string",
+        "personalized_hook": "string",
+        "emails": [
+          {
+            "step": "number",
+            "day": "number",
+            "subject_line": "string",
+            "body": "string",
+            "purpose": "string"
+          }
+        ]
+      }
+    ],
+    "total_sequences": "number",
+    "total_emails": "number"
+  },
+  "example_response": {
+    "personalized_sequences": [
+      {
+        "lead_name": "sample string",
+        "lead_company": "sample string",
+        "personalized_hook": "sample string",
+        "emails": [
+          {
+            "step": 0,
+            "day": 0,
+            "subject_line": "sample string",
+            "body": "sample string",
+            "purpose": "sample string"
+          }
+        ]
+      }
+    ],
+    "total_sequences": 0,
+    "total_emails": 0
+  }
+}
