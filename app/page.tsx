@@ -212,6 +212,10 @@ export default function Page() {
 
   const fileInputRef = useRef<HTMLInputElement>(null)
 
+  // Hydration safety: avoid server/client mismatch for date rendering
+  const [isClient, setIsClient] = useState(false)
+  useEffect(() => { setIsClient(true) }, [])
+
   const addActivity = useCallback((text: string, type: string) => {
     setActivityLog(prev => [{ id: genId(), text, time: new Date().toLocaleTimeString(), type }, ...prev].slice(0, 50))
   }, [])
@@ -574,7 +578,7 @@ export default function Page() {
           <div className="space-y-6">
             <div className="flex items-center justify-between">
               <h2 className="text-2xl font-bold text-white font-['Lora',serif]">Pipeline Dashboard</h2>
-              <span className="text-xs text-gray-500 font-['Rubik',sans-serif]">{new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
+              <span className="text-xs text-gray-500 font-['Rubik',sans-serif]">{isClient ? new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : ''}</span>
             </div>
 
             {/* Metrics Grid */}
